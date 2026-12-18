@@ -187,6 +187,13 @@ router.put('/admin/package/update/:packageID', async (req, res) => {
     const result = await packagesCollection.updateOne(filter, updateDoc, options);
     res.send(result);
 })
+// Delete Specific Package from admin panel
+router.delete('/admin/package/:packageID', async (req, res) => {
+    const packageId = req.params.packageID;
+    const query = { _id: ObjectId(packageId) };
+    const result = await packagesCollection.deleteOne(query);
+    res.send(result);
+})
 // Delete Specific Booking from admin panel
 router.delete('/admin/tour/:bookingID', async (req, res) => {
     const bookingId = req.params.bookingID;
