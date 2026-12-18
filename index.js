@@ -59,7 +59,7 @@ router.post('/packages', async (req, res) => {
 // Get Specific Package Information 
 router.get('/packages/:tourPackageID', async (req, res) => {
     const packageId = req.params.tourPackageID;
-    const query = { _id: ObjectId(packageId) };
+    const query = { _id: new ObjectId(packageId) };
     const result = await packagesCollection.findOne(query);
     res.send(result);
 })
@@ -84,7 +84,7 @@ router.get('/tours', async (req, res) => {
 // Get Specific Booking Information By BookingID
 router.get('/user/tour', async (req, res) => {
     const bookingId = req.query.bookingid;
-    const query = { _id: ObjectId(bookingId) };
+    const query = { _id: new ObjectId(bookingId) };
     const packages = await bookingCollection.findOne(query);
     res.send(packages);
 })
@@ -108,7 +108,7 @@ router.post('/user/tour', async (req, res) => {
 router.put('/user/tour/:bookingID', async (req, res) => {
     const bookingId = req.params.bookingID;
     const bookingStatus = req.query.action;
-    const filter = { _id: ObjectId(bookingId) };
+    const filter = { _id: new ObjectId(bookingId) };
     const options = { upsert: false };
     const updateDoc = {
         $set: {
@@ -121,7 +121,7 @@ router.put('/user/tour/:bookingID', async (req, res) => {
 // Delete Booking Information having Status Pending or Cancel
 router.delete('/user/tour/:bookingID', async (req, res) => {
     const bookingId = req.params.bookingID;
-    const query = { _id: ObjectId(bookingId) };
+    const query = { _id: new ObjectId(bookingId) };
     const result = await bookingCollection.deleteOne(query);
     res.send(result);
 })
@@ -131,7 +131,7 @@ router.put('/user/tour/update/:bookingID', async (req, res) => {
     const bookingId = req.params.bookingID;
     const userRole = req.query.role;
     const updateData = req.body;
-    const filter = { _id: ObjectId(bookingId) };
+    const filter = { _id: new ObjectId(bookingId) };
     const options = { upsert: false };
     let updateDoc;
     // for Admin 
@@ -169,7 +169,7 @@ router.put('/user/tour/update/:bookingID', async (req, res) => {
 router.put('/admin/package/update/:packageID', async (req, res) => {
     const packageId = req.params.packageID;
     const updateData = req.body;
-    const filter = { _id: ObjectId(packageId) };
+    const filter = { _id: new ObjectId(packageId) };
     const options = { upsert: false };
     const updateDoc = {
         $set: {
@@ -190,7 +190,7 @@ router.put('/admin/package/update/:packageID', async (req, res) => {
 // Delete Specific Package from admin panel
 router.delete('/admin/package/:packageID', async (req, res) => {
     const packageId = req.params.packageID;
-    const query = { _id: ObjectId(packageId) };
+    const query = { _id: new ObjectId(packageId) };
     const result = await packagesCollection.deleteOne(query);
     res.send(result);
 })
@@ -198,7 +198,7 @@ router.delete('/admin/package/:packageID', async (req, res) => {
 router.delete('/admin/tour/:bookingID', async (req, res) => {
     const bookingId = req.params.bookingID;
     console.log(bookingId)
-    const query = { _id: ObjectId(bookingId) };
+    const query = { _id: new ObjectId(bookingId) };
     const packages = await bookingCollection.deleteOne(query);
     res.send(packages);
 })
